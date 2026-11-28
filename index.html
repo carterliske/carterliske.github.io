@@ -1,0 +1,323 @@
+<title>Carter Liske</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column with a full-width hero where flow lines pass through a grid, then plain sections. */
+:root {
+  --bg: #f5f7f8;
+  --surface: #ffffff;
+  --ink: #142028;
+  --muted: #55636c;
+  --rule: #d6dde1;
+  --accent: #1f6f8b;
+  --signal: #c2571a;
+  --hero-bg: #142028;
+  --hero-ink: #eef3f5;
+  --hero-line: rgba(160, 210, 228, 0.55);
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f171c; --surface: #16222a; --ink: #e3eaee; --muted: #9aa9b2; --rule: #2a3a44;
+    --accent: #6cbad6; --signal: #f08a4b; --hero-bg: #0a1115; --hero-ink: #eef3f5;
+    --hero-line: rgba(120, 190, 215, 0.5); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f171c; --surface: #16222a; --ink: #e3eaee; --muted: #9aa9b2; --rule: #2a3a44;
+  --accent: #6cbad6; --signal: #f08a4b; --hero-bg: #0a1115; --hero-ink: #eef3f5;
+  --hero-line: rgba(120, 190, 215, 0.5); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.15; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; padding-block: 4.5rem 3.5rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hero-line); }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -0.02em; margin-top: 0.6rem; }
+.hero .lede { max-width: 60ch; margin-top: 1rem; font-size: 1.12rem; color: #c9d6dc; }
+.hero nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 2rem; font-family: var(--mono); font-size: 0.85rem; }
+.hero nav a { color: var(--hero-ink); text-decoration: none; border-bottom: 1px solid var(--hero-line); padding-bottom: 2px; }
+.hero nav a:hover { border-color: var(--hero-ink); }
+
+/* Sections */
+section { padding-block: 3.5rem; border-bottom: 1px solid var(--rule); }
+section:last-of-type { border-bottom: 0; }
+.sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.6rem; }
+.sec-head h2 { font-size: 1.7rem; font-weight: 600; }
+.sec-head .tag { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.prose { max-width: 66ch; display: grid; gap: 1rem; }
+.prose p { color: var(--ink); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 2rem; }
+.fact { background: var(--surface); padding: 1rem 1.1rem; min-width: 0; }
+.fact .k { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.fact .v { font-family: var(--display); font-size: 1.15rem; font-weight: 600; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+
+.eq { font-family: var(--mono); font-size: 0.92rem; background: var(--surface); border-left: 3px solid var(--accent); padding: 0.7rem 1rem; overflow-x: auto; }
+
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 2rem; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: var(--rule); }
+.gallery figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.4; }
+@media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+/* Timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.2rem; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+.timeline li:first-child { border-top: 0; }
+.timeline .when { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.timeline .what { min-width: 0; }
+.timeline .what strong { font-weight: 600; }
+.timeline li.next .when { color: var(--signal); }
+.pill { display: inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.1rem 0.45rem; border: 1px solid currentColor; border-radius: 3px; margin-left: 0.4rem; vertical-align: 2px; }
+.pill.done { color: var(--accent); }
+.pill.planned { color: var(--signal); }
+@media (max-width: 560px) { .timeline li { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+/* Roles */
+.roles { display: grid; gap: 2rem; }
+.role { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; }
+.role h3 { font-size: 1.15rem; font-weight: 600; min-width: 0; }
+.role .dates { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.role .org { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+.role p.desc { grid-column: 1 / -1; margin-top: 0.4rem; max-width: 70ch; }
+@media (max-width: 560px) { .role { grid-template-columns: 1fr; } }
+
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2rem; }
+.project { min-width: 0; }
+.project h3 { font-size: 1.05rem; font-weight: 600; }
+.project .meta { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0.2rem 0 0.4rem; }
+.project p { font-size: 0.95rem; }
+@media (max-width: 720px) { .projects { grid-template-columns: 1fr; } }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+.two > div { min-width: 0; }
+.two h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
+ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips span { font-family: var(--mono); font-size: 0.8rem; padding: 0.2rem 0.55rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; }
+
+footer { padding-block: 2.5rem; color: var(--muted); font-size: 0.85rem; }
+.contact { display: grid; gap: 0.5rem; }
+.contact .row { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; }
+.contact .k { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); min-width: 6rem; }
+.placeholder { color: var(--signal); font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="hero">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">MSc Mechanical Engineering · York University</div>
+    <h1>Carter Liske</h1>
+    <p class="lede">I study how to bring real-world wind into the wind tunnel. My research develops an active turbulence grid that reproduces the gusty, unsteady flow vehicles experience on the road.</p>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#progress">Progress</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="research">
+    <div class="sec-head"><h2>Research</h2><span class="tag">Fluid Mechanics &amp; Flow Control Lab</span></div>
+    <div class="prose">
+      <p><strong>Active Grid Turbulence Generation in a ¾ Open-Jet, Closed-Loop Wind Tunnel.</strong> Supervised by Dr. Ronald Hanson, Lassonde School of Engineering.</p>
+      <p>Cars and trucks rarely drive through smooth air. Natural wind, the wakes of other vehicles, and roadside obstacles create turbulence with eddies several metres across. Wind tunnels, by design, deliver very smooth flow. Gusts between about 4 and 20 vehicle lengths long change a vehicle's forces in ways steady tests can't predict, and passive grids can't make eddies that large.</p>
+      <p>My work develops the active grid in York's Turbulence Generation System: rows of rotating vanes, each driven by a stepper motor, that can be programmed to produce controlled, realistic turbulence. I combine motor control, CFD and hot-wire anemometry to design the motion, predict the loads, and measure the flow the grid creates.</p>
+      <div class="eq">Iu = σu / U &nbsp;&nbsp;·&nbsp;&nbsp; k = ωL / U, unsteady effects strongest for 0.3 &lt; k &lt; 1.5</div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="k">Nozzle</div><div class="v">400 × 625 mm</div></div>
+      <div class="fact"><div class="k">Tunnel</div><div class="v">¾ open jet, closed loop</div></div>
+      <div class="fact"><div class="k">Control</div><div class="v">MATLAB · RS-485</div></div>
+      <div class="fact"><div class="k">CFD</div><div class="v">STAR-CCM+</div></div>
+      <div class="fact"><div class="k">Measurement</div><div class="v">Hot-wire / cross-wire</div></div>
+    </div>
+
+    <div class="gallery">
+      <figure><img src="img/photo_ActiveGrid.jpg" alt="The active grid installed at the wind tunnel nozzle" loading="lazy"><figcaption>The active grid.</figcaption></figure>
+      <figure><img src="img/photo_Gridvanescloseup.jpg" alt="Close-up of the diamond-shaped grid vanes" loading="lazy"><figcaption>Grid vanes, close up.</figcaption></figure>
+      <figure><img src="img/photo_Steppermotordaisychain.jpg" alt="Stepper motors wired in a daisy chain" loading="lazy"><figcaption>Daisy-chained stepper motors.</figcaption></figure>
+      <figure><img src="img/photo_Windtunnel.jpg" alt="The open-jet wind tunnel test section" loading="lazy"><figcaption>The wind tunnel.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="progress">
+    <div class="sec-head"><h2>Progress</h2><span class="tag">Started Sept 2026</span></div>
+    <ol class="timeline">
+      <li><div class="when">Sept 2026</div><div class="what"><strong>Started MSc</strong> and lab orientation. Literature review on on-road turbulence and active grids.</div></li>
+      <li><div class="when">Oct–Nov 2026</div><div class="what"><strong>Reading-course seminars</strong> (Oct 1, Nov 4) on on-road turbulence and wind tunnel turbulence generation.</div></li>
+      <li><div class="when">Oct–Nov 2026</div><div class="what"><strong>Single-motor control</strong> in MATLAB: continuous rotation, absolute positioning, timed sweeps. <span class="pill done">Working</span></div></li>
+      <li><div class="when">Nov 2026</div><div class="what"><strong>CFD of a grid vane section</strong> in STAR-CCM+. Six-level mesh study; perforated vanes cut drag by about 10.5% versus solid vanes. <span class="pill done">Done</span></div></li>
+      <li class="next"><div class="when">Dec 2026</div><div class="what"><strong>All motors running together</strong> in turbulence-style motion, with validated CFD. <span class="pill planned">Milestone</span></div></li>
+      <li class="next"><div class="when">Mar 2027</div><div class="what"><strong>Grid in the tunnel</strong> producing usable hot-wire data. <span class="pill planned">Milestone</span></div></li>
+      <li class="next"><div class="when">2027–2028</div><div class="what"><strong>Characterization and thesis:</strong> map turbulence intensity, length scale and spectra against grid motion, match on-road data, and test a vehicle model.</div></li>
+    </ol>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><h2>Experience</h2></div>
+    <div class="roles">
+      <div class="role">
+        <h3>Graduate Researcher &amp; Teaching Assistant</h3><span class="dates">Sept 2026 – present</span>
+        <div class="org">York University · Toronto, ON</div>
+        <p class="desc">Research on active-grid turbulence generation. TA for ENG 4000 (Engineering Project, Capstone) and MECH 4402 (Simulation Tools for Design &amp; Analysis).</p>
+      </div>
+      <div class="role">
+        <h3>Mechanical Engineering Intern</h3><span class="dates">May – Aug 2026</span>
+        <div class="org">I-Cubed Industry Innovators Inc. · Hamilton, ON</div>
+        <p class="desc">Designed components, assemblies and weldments in Autodesk Inventor for robotic automation projects, and fabricated parts by milling, waterjet cutting and welding. Contributed to an autonomous agricultural drone deployment trailer integrating an ABB robot arm, three drones, pneumatic landing pads and hydraulic trailer sides.</p>
+      </div>
+      <div class="role">
+        <h3>Materials Science Intern</h3><span class="dates">May – Aug 2025</span>
+        <div class="org">Soil-Mat Engineers &amp; Consultants Ltd. · Hamilton, ON</div>
+        <p class="desc">Soil sampling, borehole logging and materials testing (classification, moisture content, compaction). Wrote post-inspection site reports for senior engineers.</p>
+      </div>
+      <div class="role">
+        <h3>Civil Engineering Intern</h3><span class="dates">May 2023 – Aug 2024</span>
+        <div class="org">S. Llewellyn &amp; Associates Ltd. · Burlington, ON</div>
+        <p class="desc">Construction inspection of roadwork, grading, sidewalks and sewer installation against municipal standards. Reviewed construction drawings and flagged discrepancies for project engineers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><h2>Projects</h2><span class="tag">Illinois Tech</span></div>
+    <div class="projects">
+      <div class="project">
+        <h3>Agricultural Aircraft Design</h3>
+        <div class="meta">MMAE 414 · Flight Control Lead · Fall 2025</div>
+        <p>XFLR5 aerodynamic and stability analysis of a 17,000 kg aircraft. Built Simulink flight controllers for roll, pitch, yaw, altitude and phugoid damping, simulating glide at L/D = 32, climb, holding and landing.</p>
+      </div>
+      <div class="project">
+        <h3>Project HEIMDALL</h3>
+        <div class="meta">AIAA Undergraduate Space Design · Spring 2026</div>
+        <p>Communications specialist for a solar science mission supporting Moon–Mars line-of-sight communications, under a $400 million budget and a pre-2036 launch.</p>
+      </div>
+      <div class="project">
+        <h3>Integrated Telescope Control &amp; Imaging</h3>
+        <div class="meta">IPRO 497 · Lead Engineer · Spring 2026</div>
+        <p>Custom INDI client and SwiftUI interface for telescope motion and camera control, with FITS image transfer. Added safety interlocks and repaired the telescope stand.</p>
+      </div>
+      <div class="project">
+        <h3>Aircraft Pitch Control</h3>
+        <div class="meta">MMAE 443 · PID Design Lead · Fall 2025</div>
+        <p>Derived an elevator-to-pitch transfer function and designed a PID controller with a 12.07 s settling time, 5% overshoot and zero steady-state error.</p>
+      </div>
+      <div class="project">
+        <h3>Multi-DOF Vibration Analysis</h3>
+        <div class="meta">MMAE 350 · Fall 2024</div>
+        <p>Eigenvalue analysis of spring–mass systems up to 20 masses (40 × 40 state matrix), with ODE simulation and FFT spectral analysis.</p>
+      </div>
+      <div class="project">
+        <h3>Double Pendulum Dynamics</h3>
+        <div class="meta">MMAE 305 · Spring 2025</div>
+        <p>Python simulations tracing the transition from periodic to quasi-periodic and chaotic motion as initial energy increases.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><h2>Education</h2></div>
+    <div class="two">
+      <div>
+        <h3>MSc Mechanical Engineering</h3>
+        <p>York University, Toronto · expected 2028</p>
+        <p style="color:var(--muted);margin-top:0.3rem">Wind tunnel testing and turbulence analysis. Supervisor: Dr. Ronald Hanson.</p>
+      </div>
+      <div>
+        <h3>B.S. Aerospace Engineering</h3>
+        <p>Illinois Institute of Technology, Chicago · May 2026</p>
+        <p style="color:var(--muted);margin-top:0.3rem">Heald Scholarship (2022). NCAA men's soccer, Propulsion Club, co-founder of the Ski &amp; Snowboard Club.</p>
+      </div>
+    </div>
+    <div style="margin-top:2rem">
+      <h3 style="font-size:1.05rem;font-weight:600;margin-bottom:0.7rem">Tools</h3>
+      <div class="chips">
+        <span>MATLAB / Simulink</span><span>STAR-CCM+</span><span>SolidWorks</span><span>Autodesk Inventor</span><span>Python</span><span>XFLR5</span><span>Hot-wire anemometry</span><span>PIV</span><span>Bluebeam Revu</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><h2>Contact</h2></div>
+    <div class="contact">
+      <div class="row"><span class="k">Lab</span><span>Fluid Mechanics &amp; Flow Control, Lassonde School of Engineering, York University</span></div>
+      <div class="row"><span class="k">Email</span><a href="mailto:cliske@yorku.ca">cliske@yorku.ca</a></div>
+      <div class="row"><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/carter-liske-216a5a278" target="_blank" rel="noopener">linkedin.com/in/carter-liske-216a5a278</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Carter Liske · Toronto, Ontario</footer>
+
+<script>
+(function () {
+  const c = document.getElementById('flow');
+  const ctx = c.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, dpr, t = 0;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function color() { return getComputedStyle(document.documentElement).getPropertyValue('--hero-line').trim() || 'rgba(160,210,228,0.5)'; }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const gx = w * 0.62;               // grid position
+    const lines = 22, gap = h / lines;
+    const stroke = color();
+    // grid bars
+    ctx.fillStyle = stroke;
+    ctx.globalAlpha = 0.35;
+    for (let i = 0; i <= lines; i += 2) ctx.fillRect(gx - 1, i * gap - 3, 3, 6);
+    ctx.fillRect(gx, 0, 1, h);
+    ctx.globalAlpha = 1;
+    // streamlines: smooth before the grid, turbulent after
+    ctx.strokeStyle = stroke; ctx.lineWidth = 1;
+    for (let i = 0; i < lines; i++) {
+      const y0 = (i + 0.5) * gap;
+      ctx.beginPath();
+      ctx.moveTo(0, y0);
+      for (let x = 0; x <= w; x += 6) {
+        let y = y0;
+        if (x > gx) {
+          const d = (x - gx) / (w - gx + 1);
+          const a = gap * 0.9 * Math.min(1, d * 3) * (1 - d * 0.35);
+          y += a * (Math.sin(x * 0.021 + i * 1.7 - t * 1.3) * 0.6 + Math.sin(x * 0.053 + i * 0.9 - t * 2.1) * 0.4);
+        }
+        ctx.lineTo(x, y);
+      }
+      ctx.globalAlpha = 0.55;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop() { t += 0.012; draw(); requestAnimationFrame(loop); }
+  size(); draw();
+  window.addEventListener('resize', () => { size(); draw(); });
+  if (!reduce) requestAnimationFrame(loop);
+})();
+</script>
